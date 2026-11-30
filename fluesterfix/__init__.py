@@ -2,10 +2,10 @@
 
 
 from base64 import b64decode, b64encode
-from random import choice
 from os import environ, mkdir, rename
 from os.path import isdir, isfile, join
 from re import compile as re_compile
+from secrets import choice
 from shutil import rmtree
 from string import ascii_letters, digits
 from subprocess import run
