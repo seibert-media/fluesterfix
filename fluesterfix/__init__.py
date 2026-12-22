@@ -23,7 +23,8 @@ app = Flask(__name__)
 DATA = environ.get('FLUESTERFIX_DATA', '/tmp')
 SID_LEN = 16
 SID_LEN_LEGACY = 4  # TODO Remove in 4.0
-SID_VALIDATOR = re_compile(f'^([A-Za-z0-9]{{{SID_LEN}}})|([A-Za-z0-9]{{{SID_LEN_LEGACY}}})$')
+SID_VALIDATOR = re_compile(f'[A-Za-z0-9]{{{SID_LEN}}}|[A-Za-z0-9]{{{SID_LEN_LEGACY}}}')
+KEY_VALIDATOR = re_compile('[A-Za-z0-9+_]{43}')
 
 # I wish there were enums in Python.
 ALREADY_REVEALED = 0
@@ -276,13 +277,13 @@ def store(secret_bytes, filename):
 
 
 def validate_key(key):
-    # It's random bytes, there's not a lot to validate, except for the
-    # length (32 bytes encoded using base64 - minus the rightmost '=').
-    assert len(key) == 44 - 1
+    # Only accept what store() generates: 32 bytes encoded using base64,
+    # minus the rightmost '=', and with '/' replaced by '_'.
+    assert KEY_VALIDATOR.fullmatch(key) is not None
 
 
 def validate_sid(sid):
-    assert SID_VALIDATOR.search(sid) is not None
+    assert SID_VALIDATOR.fullmatch(sid) is not None
 
 
 @app.route('/')

@@ -9,6 +9,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 -   Fixed `Connection reset by peer` errors (depending on system load
     and configuration).
+-   Keys and SIDs in URLs are now validated strictly.
 
 ## 3.0.0 - 2025-05-06
 
